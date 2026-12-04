@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntiWatt | Kit Respaldo Esencial 1 kW / 3,6 kWh LiFePO₄ — Córdoba, Santiago del Estero y Tucumán</title>
+  <meta name="description" content="Sistema Fotovoltaico Residencial Off-Grid con Entrada de Red 1 kW / 3,6 kWh Litio LiFePO₄. Llave en mano para Córdoba, Santiago del Estero y Tucumán." />
+  <link rel="icon" href="https://i.imgur.com/2QWhNQp.png" />
+  <style>
+    :root {
+      --navy: #0b2545;
+      --navy-2: #12345f;
+      --orange: #f59e0b;
+      --orange-dark: #d97706;
+      --green: #10b981;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --bg-soft: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(11, 37, 69, .08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--white);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .btn {
+      display: inline-block;
+      padding: .9rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--orange); color: #1a1a1a; }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(217, 119, 6, .35); }
+    .btn-ghost { background: transparent; color: var(--white); border: 2px solid rgba(255, 255, 255, .6); }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, .08); }
+    .btn-dark { background: var(--navy); color: var(--white); }
+    .btn-dark:hover { background: var(--navy-2); transform: translateY(-2px); }
+
+    section { padding: 4.5rem 0; }
+    .section-head { max-width: 760px; margin: 0 auto 2.6rem; text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--orange-dark);
+      background: #fff7e6;
+      padding: .35rem .8rem;
+      border-radius: 999px;
+      margin-bottom: .9rem;
+    }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; color: var(--navy); margin-bottom: .7rem; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+    /* NAV */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: .6rem; }
+    .logo-img { height: 44px; width: auto; object-fit: contain; }
+    .logo-suffix {
+      background: linear-gradient(135deg, var(--orange), #fbbf24);
+      color: #fff; font-weight: 800; font-size: .68rem; letter-spacing: .1em;
+      padding: .28rem .55rem; border-radius: 6px; text-transform: uppercase; white-space: nowrap;
+    }
+    .nav-links { display: flex; gap: 1.3rem; font-size: .88rem; font-weight: 600; color: var(--navy); }
+    .nav-links a { white-space: nowrap; }
+    .nav-links a:hover { color: var(--orange-dark); }
+    .nav-cta .btn { padding: .6rem 1.15rem; font-size: .88rem; white-space: nowrap; }
+    @media(max-width: 1020px) { .nav-links { display: none; } }
+
+    /* HERO */
+    .hero {
+      background: radial-gradient(1200px 500px at 80% -10%, rgba(245, 158, 11, .25), transparent 60%),
+                  linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
+      color: var(--white);
+      padding: 4.5rem 0 4rem;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center; }
+    .hero h1 { font-size: clamp(1.85rem, 3.8vw, 2.85rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--orange); }
+    .hero p.lead { font-size: 1.08rem; color: #d9e2ef; max-width: 580px; margin-bottom: 1.6rem; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-bottom: 1.6rem; }
+    .hero-kpi {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 12px;
+      padding: .8rem .5rem;
+      text-align: center;
+    }
+    .hero-kpi strong { display: block; font-size: 1.25rem; color: var(--orange); line-height: 1.2; }
+    .hero-kpi span { font-size: .75rem; color: #cbd5e1; }
+    .hero-ctas { display: flex; gap: .9rem; flex-wrap: wrap; }
+    .hero-card {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .hero-card h3 { font-size: .95rem; color: var(--orange); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1rem; }
+    .flow-node {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 23, 42, .65);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 10px;
+      padding: .7rem .95rem;
+      font-size: .9rem;
+      margin-bottom: .5rem;
+    }
+    .flow-node.highlight { border-color: var(--orange); background: rgba(245, 158, 11, .14); }
+    .flow-node small { color: var(--orange); font-weight: 700; font-size: .76rem; }
+    @media(max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* TRUST */
+    .trust { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
+    .trust-grid div { font-size: .88rem; color: var(--navy); font-weight: 600; }
+    .trust-grid strong { display: block; color: var(--orange-dark); font-size: 1rem; margin-bottom: .1rem; }
+    @media(max-width: 800px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* CARDS GRID */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow);
+    }
+    .card h4 { font-size: 1.05rem; color: var(--navy); margin-bottom: .5rem; }
+    .card p, .card li { font-size: .92rem; color: var(--muted); }
+    .card ul { list-style: none; display: grid; gap: .4rem; margin-top: .6rem; }
+    .pill {
+      display: inline-block; font-size: .75rem; font-weight: 700;
+      padding: .25rem .65rem; border-radius: 999px; margin-top: .7rem;
+      background: #fff7e6; color: var(--orange-dark);
+    }
+    @media(max-width: 900px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* GALLERY (4 REAL PHOTOS) */
+    .soft-sec { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .gallery-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .gal-item {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); background: var(--navy); aspect-ratio: 4/3;
+    }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .gal-item:hover img { transform: scale(1.04); }
+    .gal-cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(11, 37, 69, .9), transparent);
+      color: #fff; font-size: .88rem; font-weight: 600; padding: 2rem 1rem .8rem;
+    }
+    @media(max-width: 700px) { .gallery-4 { grid-template-columns: 1fr; } }
+
+    /* SIMULATOR */
+    .sim-box {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.8rem; box-shadow: var(--shadow); max-width: 900px; margin: 0 auto;
+    }
+    .sim-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-bottom: 1.4rem; }
+    .sim-item {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem;
+      cursor: pointer; transition: border-color .15s ease, background .15s ease;
+    }
+    .sim-item.active { border-color: var(--orange); background: #fffaf0; }
+    .sim-item label { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .92rem; color: var(--navy); cursor: pointer; }
+    .sim-item span { font-size: .84rem; font-weight: 700; color: var(--orange-dark); }
+    .sim-meter-wrap { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; }
+    .sim-bar-bg { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: .6rem 0; }
+    .sim-bar-fill { height: 100%; background: var(--green); transition: width .2s ease, background .2s ease; }
+    @media(max-width: 700px) { .sim-list { grid-template-columns: 1fr; } }
+
+    /* TABLE */
+    .compare-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); }
+    table.compare { width: 100%; border-collapse: collapse; background: #fff; min-width: 600px; }
+    table.compare th, table.compare td { padding: .95rem 1.1rem; text-align: left; font-size: .92rem; border-bottom: 1px solid var(--line); }
+    table.compare thead th { background: var(--navy); color: #fff; font-size: .84rem; text-transform: uppercase; letter-spacing: .04em; }
+    table.compare td:first-child { font-weight: 700; color: var(--navy); }
+    .good { color: var(--green); font-weight: 700; }
+
+    /* PRICING */
+    .pricing-section { background: var(--navy); color: #fff; }
+    .pricing-box {
+      background: rgba(255, 255, 255, .06);
+      border: 2px solid var(--orange);
+      border-radius: 20px;
+      padding: 2.4rem 2rem;
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .price-range { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; color: var(--orange); line-height: 1.15; margin: .5rem 0; }
+    .price-ars { font-size: 1.15rem; color: #e2e8f0; font-weight: 600; margin-bottom: 1.2rem; }
+    .price-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 1.6rem; }
+    .price-pill { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .18); padding: .35rem .85rem; border-radius: 999px; font-size: .82rem; color: #e2e8f0; }
+    .plaza-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; margin-bottom: 1.6rem; }
+    .plaza-card { background: rgba(15, 23, 42, .7); border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; padding: 1.1rem; }
+    .plaza-card h4 { color: var(--orange); font-size: .92rem; text-transform: uppercase; margin-bottom: .35rem; }
+    .plaza-card p { font-size: .88rem; color: #cbd5e1; }
+    .hitos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; margin-top: 1.4rem; }
+    .hito { background: rgba(15, 23, 42, .65); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 1rem; }
+    .hito span { font-size: .72rem; font-weight: 800; color: var(--orange); text-transform: uppercase; }
+    .hito h5 { font-size: .95rem; color: #fff; margin: .25rem 0; }
+    .hito p { font-size: .82rem; color: #94a3b8; }
+    @media(max-width: 750px) { .plaza-split, .hitos-grid { grid-template-columns: 1fr; } }
+
+    
+    /* FAQ & ENCAJE */
+    .fit-box-note {
+      max-width: 900px; margin: 1.4rem auto 0; background: #fffaf0;
+      border-left: 4px solid var(--orange); border-radius: 8px; padding: 1rem 1.2rem;
+      font-size: .92rem; color: var(--navy);
+    }
+    .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: .8rem; }
+    .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .faq-item summary {
+      cursor: pointer; list-style: none; padding: 1.05rem 1.3rem;
+      font-weight: 700; color: var(--navy); font-size: .96rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .plus {
+      flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+      background: #fff7e6; color: var(--orange-dark); display: grid; place-items: center;
+      font-weight: 800; transition: transform .2s ease;
+    }
+    .faq-item[open] summary .plus { transform: rotate(45deg); }
+    .faq-item .answer { padding: 0 1.3rem 1.1rem; color: var(--muted); font-size: .92rem; }
+
+    /* FORM & FOOTER */
+    .form-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); max-width: 760px; margin: 0 auto; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: .9rem; }
+    .field { margin-bottom: .9rem; }
+    .field label { display: block; font-size: .82rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: .75rem .9rem; border: 1px solid var(--line);
+      border-radius: 10px; font-size: .95rem; font-family: inherit; background: #fbfcfe;
+    }
+    @media(max-width: 650px) { .form-row { grid-template-columns: 1fr; } }
+
+    footer { background: #081a33; color: #9fb3cd; padding: 2.5rem 0 1.5rem; font-size: .88rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2rem; margin-bottom: 1.6rem; }
+    footer h5 { color: #fff; margin-bottom: .6rem; }
+    footer ul { list-style: none; display: grid; gap: .35rem; }
+    .foot-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 1.1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .8rem; color: #7e93ad; }
+    @media(max-width: 800px) { .foot-grid { grid-template-columns: 1fr; } }
+
+    .wa-float {
+      position: fixed; width: 60px; height: 60px; bottom: 22px; right: 22px;
+      background: #25D366; color: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, .45); z-index: 100; transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo">
+      <img src="https://i.imgur.com/2QWhNQp.png" alt="IntiWatt" class="logo-img" />
+      <span class="logo-suffix">RESPALDO ESENCIAL</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#equipamiento">Equipamiento</a>
+      <a href="#equipo-obra">En obra</a>
+      <a href="#simulador">Qué alimenta</a>
+      <a href="#inversion">Inversión</a>
+      <a href="#condiciones">Condiciones</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#evaluar" class="btn btn-primary">Evaluar mi instalación</a>
+    </div>
+  </div>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" style="background: rgba(245, 158, 11, .16); color: var(--orange);">Córdoba · Santiago del Estero · Tucumán</span>
+      <h1><span>Sistema Esencial de Respaldo</span>: energía propia con batería de litio.</h1>
+      <p class="lead">
+        Sistema Off-Grid con entrada de red automática diseñado para proteger las cargas esenciales de tu hogar o comercio chico ante cortes frecuentes, manteniendo tu heladera, luces, internet y PC funcionando sin ruido ni combustible.
+      </p>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><strong>1 kW</strong><span>Inversor Onda Pura</span></div>
+        <div class="hero-kpi"><strong>3,6 kWh</strong><span>Batería LiFePO₄</span></div>
+        <div class="hero-kpi"><strong>~850 Wp</strong><span>2 Módulos Solares</span></div>
+        <div class="hero-kpi"><strong>Llave en Mano</strong><span>Instalación Total</span></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#inversion" class="btn btn-primary">Ver inversión llave en mano</a>
+        <a href="https://wa.me/5493518670464?text=Hola%20IntiWatt%2C%20quiero%20consultar%20por%20el%20Kit%20Respaldo%20Esencial%201kW%20%2F%203%2C6kWh" target="_blank" rel="noopener" class="btn btn-ghost">Consultar por WhatsApp</a>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <h3>Flujo operativo inteligente</h3>
+      <div class="flow-node"><span>☀ 2 Módulos Solares (~850 Wp)</span><small>Generación diurna</small></div>
+      <div class="flow-node highlight"><span>⚡ Inversor Central 1 kW + MPPT</span><small>Prioridad Sol → Batería → Red</small></div>
+      <div class="flow-node"><span>🔋 Batería Litio 3,6 kWh (6.000 ciclos)</span><small>Respaldo noche/cortes</small></div>
+      <div class="flow-node"><span>🏠 Consumos Esenciales Hogar</span><small>1.000 W continuos</small></div>
+      <div class="flow-node"><span>🔌 Red Eléctrica Pública</span><small>Solo respaldo auxiliar</small></div>
+    </aside>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="container trust-grid">
+    <div><strong>Batería 3,6 kWh</strong> Química segura LiFePO₄</div>
+    <div><strong>Envío a domicilio</strong> desde base Córdoba</div>
+    <div><strong>Instalación directa</strong> por equipo IntiWatt</div>
+    <div><strong>Sin ruidos ni nafta</strong> conmutación automática</div>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Dinámica diaria</span>
+      <h2>¿Qué significa "Off-Grid con Entrada de Red"?</h2>
+      <p>Gestión automática en cada momento del día sin que tengas que tocar llaves ni tableros.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h4>1. Escenario Día</h4>
+        <p>Los paneles abastecen de forma prioritaria tus consumos esenciales y todo excedente disponible recarga la batería de litio.</p>
+        <span class="pill">Generación + Carga</span>
+      </div>
+      <div class="card">
+        <h4>2. Escenario Noche</h4>
+        <p>La vivienda utiliza la energía acumulada en la batería (~2.880 Wh útiles). Si llega al límite programado, pasa suavemente a la red.</p>
+        <span class="pill">Descarga controlada</span>
+      </div>
+      <div class="card">
+        <h4>3. Corte de Luz</h4>
+        <p>El inversor mantiene alimentados tus consumos esenciales al instante gracias a la reserva en litio y la recarga solar del día siguiente.</p>
+        <span class="pill">Respaldo instantáneo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipamiento" class="soft-sec">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Ingeniería residencial</span>
+      <h2>Componentes técnicos incluidos</h2>
+      <p>Equipamiento seleccionado para soportar las altas temperaturas de Córdoba, Santiago del Estero y Tucumán.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h4>2 Módulos Solares (~800–900 Wp)</h4>
+        <p>Celdas de alta eficiencia configuradas de forma segura dentro de la ventana MPPT del inversor (15–90 V) para evitar sobretensiones por frío.</p>
+        <span class="pill">Garantía fabricante</span>
+      </div>
+      <div class="card">
+        <h4>Inversor Central 1 kW / 12 V</h4>
+        <p>Onda senoidal pura 230 V / 50 Hz, controlador MPPT integrado, puerto RS485 para comunicación BMS y módulo Wi-Fi de monitoreo remoto.</p>
+        <span class="pill">2 años de garantía</span>
+      </div>
+      <div class="card">
+        <h4>Batería Litio LiFePO₄ 3,6 kWh</h4>
+        <p>Banco 280 Ah / 12,8 V con BMS electrónico integrado, 80–90% de profundidad de descarga segura y 6.000 ciclos de vida útil.</p>
+        <span class="pill">5 años de garantía</span>
+      </div>
+      <div class="card">
+        <h4>Estructura Coplanar</h4>
+        <p>Perfilería de aluminio anodizado para 2 módulos con fijaciones y tornillería de acero inoxidable resistente a vientos.</p>
+        <span class="pill">Chapa estándar</span>
+      </div>
+      <div class="card">
+        <h4>Protecciones y Cableado</h4>
+        <p>Tableros DC/AC normalizados, protecciones de potencia entre batería e inversor, cable solar con protección UV y conectores MC4.</p>
+        <span class="pill">Seguridad eléctrica</span>
+      </div>
+      <div class="card">
+        <h4>Monitoreo y Puesta en Servicio</h4>
+        <p>Configuración de parámetros de litio, vinculación de app Wi-Fi, pruebas de corte de red y capacitación de uso al cliente.</p>
+        <span class="pill">Llave en mano</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo-obra">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Equipo real en acción</span>
+      <h2>Mirá cómo trabajamos en obra</h2>
+      <p>No tercearizamos la dirección técnica: nuestro equipo dirige, monta y verifica cada instalación en domicilio.</p>
+    </div>
+    <div class="gallery-4">
+      <a href="https://i.postimg.cc/SK2dRQvR/off.jpg" target="_blank" rel="noopener" class="gal-item">
+        <img src="https://i.postimg.cc/SK2dRQvR/off.jpg" alt="Equipo IntiWatt montando paneles solares" loading="lazy" />
+        <div class="gal-cap">Montaje de estructura y módulos en cubierta</div>
+      </a>
+      <a href="https://i.postimg.cc/NMPQ444q/Whats-App-Image-2026-12-03-at-9-13-06-PM.jpg" target="_blank" rel="noopener" class="gal-item">
+        <img src="https://i.postimg.cc/NMPQ444q/Whats-App-Image-2026-12-03-at-9-13-06-PM.jpg" alt="Instalación técnica de inversores y protecciones" loading="lazy" />
+        <div class="gal-cap">Instalación eléctrica y tableros de protección</div>
+      </a>
+      <a href="https://i.postimg.cc/52FbmLYb/Whats-App-Image-2026-11-17-at-6-56-17-PM-(2).jpg" target="_blank" rel="noopener" class="gal-item">
+        <img src="https://i.postimg.cc/52FbmLYb/Whats-App-Image-2026-11-17-at-6-56-17-PM-(2).jpg" alt="Trabajo coordinado en techo" loading="lazy" />
+        <div class="gal-cap">Fijación segura y alineación de paneles</div>
+      </a>
+      <a href="https://i.postimg.cc/P58TMYpj/Whats-App-Image-2026-11-17-at-6-56-19-PM-(2).jpg" target="_blank" rel="noopener" class="gal-item">
+        <img src="https://i.postimg.cc/P58TMYpj/Whats-App-Image-2026-11-17-at-6-56-19-PM-(2).jpg" alt="Puesta en marcha y control final IntiWatt" loading="lazy" />
+        <div class="gal-cap">Control técnico y puesta en servicio</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="simulador" class="soft-sec">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Dimensionamiento responsable</span>
+      <h2>Simulador de Uso de Respaldo</h2>
+      <p>Marcá los consumos esenciales que querés mantener activos durante un corte (capacidad continua: 1.000 W).</p>
+    </div>
+    <div class="sim-box">
+      <div class="sim-list" id="simList">
+        <div class="sim-item active" data-w="80">
+          <label><input type="checkbox" checked /> Iluminación LED completa</label>
+          <span>~80 W</span>
+        </div>
+        <div class="sim-item active" data-w="200">
+          <label><input type="checkbox" checked /> Heladera / Freezer</label>
+          <span>~200 W</span>
+        </div>
+        <div class="sim-item active" data-w="30">
+          <label><input type="checkbox" checked /> Router Wi-Fi + Celulares</label>
+          <span>~30 W</span>
+        </div>
+        <div class="sim-item active" data-w="120">
+          <label><input type="checkbox" checked /> Smart TV / Notebook</label>
+          <span>~120 W</span>
+        </div>
+        <div class="sim-item" data-w="140">
+          <label><input type="checkbox" /> Ventiladores de techo (2)</label>
+          <span>~140 W</span>
+        </div>
+        <div class="sim-item" data-w="180">
+          <label><input type="checkbox" /> Portón / Cámaras / Alarma</label>
+          <span>~180 W</span>
+        </div>
+      </div>
+
+      <div class="sim-meter-wrap">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem;">
+          <strong style="color: var(--navy); font-size: .95rem;">Potencia simultánea estimada:</strong>
+          <strong id="simTotal" style="color: var(--orange-dark); font-size: 1.25rem;">430 W (43% de 1.000 W)</strong>
+        </div>
+        <div class="sim-bar-bg">
+          <div id="simBar" class="sim-bar-fill" style="width: 43%;"></div>
+        </div>
+        <p style="font-size: .82rem; color: var(--muted);">
+          No diseñado para aires acondicionados, termotanques eléctricos, hornos ni bombas &gt; 0,5 HP. Para esos consumos diseñamos sistemas escalables de 3 a 5 kW+.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Comparativa objetiva</span>
+      <h2>Red Convencional vs. IntiWatt "Respaldo Esencial"</h2>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>Red Convencional</th>
+            <th>Sistema IntiWatt 1 kW / 3,6 kWh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Origen de energía</td><td>100% dependiente de distribuidora</td><td class="good">Generación solar propia + litio</td></tr>
+          <tr><td>Respuesta ante cortes</td><td>Apagón inmediato</td><td class="good">Respaldo automático sin corte</td></tr>
+          <tr><td>Almacenamiento</td><td>Sin reserva propia</td><td class="good">3,6 kWh LiFePO₄ (6.000 ciclos)</td></tr>
+          <tr><td>Rol de la red eléctrica</td><td>Único suministro</td><td>Respaldo auxiliar cuando hace falta</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="inversion" class="pricing-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="background: rgba(245, 158, 11, .16); color: var(--orange);">Propuesta comercial transparente</span>
+      <h2 style="color: #fff;">Inversión Llave en Mano</h2>
+      <p style="color: #cbd5e1;">Kit "Respaldo Esencial" 1 kW / 3,6 kWh Litio — Precio según localidad desde nuestra base logística en Córdoba.</p>
+    </div>
+
+    <div class="pricing-box">
+      <span style="font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #cbd5e1; font-weight: 700;">Total Llave en Mano (IVA incluido)</span>
+      <div class="price-range">USD 2.490 – USD 2.750</div>
+      <div class="price-ars">ARS 4.096.050 – ARS 4.523.750 <span style="font-size: .85rem; color: #94a3b8; font-weight: 400;">(Ref. BNA Venta $1.645 ARS/USD)</span></div>
+      <div class="price-pills">
+        <span class="price-pill">Validez de oferta: 15 días</span>
+        <span class="price-pill">Ajustable al BNA vendedor vigente al día del pago</span>
+        <span class="price-pill">Plazo: 15–20 días hábiles desde Hito 1</span>
+      </div>
+
+      <div class="plaza-split">
+        <div class="plaza-card">
+          <h4>USD 2.490 final — Córdoba Capital</h4>
+          <p>Valor base para Córdoba Capital y Gran Córdoba (cubierta de chapa estándar hasta 3 m de altura).</p>
+        </div>
+        <div class="plaza-card">
+          <h4>Hasta USD 2.750 final — Santiago / Tucumán</h4>
+          <p>Incluye envío asegurado de equipos por flete desde Córdoba hasta tu domicilio y traslado del equipo técnico para el montaje.</p>
+        </div>
+      </div>
+
+      <div class="hitos-grid">
+        <div class="hito">
+          <span>Hito 01 · 60%</span>
+          <h5>Anticipo y Provisión</h5>
+          <p>Firma de contrato y acopio de batería, inversor, módulos y protecciones.</p>
+        </div>
+        <div class="hito">
+          <span>Hito 02 · 30%</span>
+          <h5>Recepción en Obra</h5>
+          <p>Contra llegada de los equipos al domicilio del cliente (24–48 h antes del montaje).</p>
+        </div>
+        <div class="hito">
+          <span>Hito 03 · 10%</span>
+          <h5>Fin de Obra</h5>
+          <p>Conexionado, pruebas de corte de red, monitoreo Wi-Fi activo y entrega.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="condiciones">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Transparencia total</span>
+      <h2>Alcance, garantías y condiciones</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="background: #fff8f0; border-color: #fde68a;">
+        <h4 style="color: #92400e;">No incluido por defecto (se evalúa en relevamiento)</h4>
+        <ul>
+          <li>• <strong>Puesta a tierra:</strong> se cotiza tras medir resistencia del suelo en domicilio.</li>
+          <li>• <strong>Adecuación de tablero existente:</strong> si el tablero actual no tiene espacio o protecciones mínimas.</li>
+          <li>• <strong>Cubiertas especiales y altura &gt; 3 m:</strong> la base aplica a techo de chapa estándar; teja, losa inclinada o altura superior se ajustan en visita.</li>
+        </ul>
+      </div>
+      <div class="card" style="background: #f0fdf4; border-color: #86efac;">
+        <h4 style="color: #166534;">Garantías y documentación entregable</h4>
+        <ul>
+          <li>• <strong>Instalación y montaje IntiWatt:</strong> 6 meses.</li>
+          <li>• <strong>Inversor 1 kW:</strong> 2 años de garantía oficial.</li>
+          <li>• <strong>Batería LiFePO₄ 3,6 kWh:</strong> 5 años de garantía (6.000 ciclos).</li>
+          <li>• <strong>Entregables:</strong> manual de usuario, diagrama unifilar, protocolo firmado y acceso a app Wi-Fi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="encaje" class="soft-sec">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Evaluación de encaje</span>
+      <h2>¿Para quién tiene sentido este sistema?</h2>
+      <p>Queremos que compres exactamente lo que te sirve, sin falsas expectativas.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="background: #f0fdf4; border-color: #86efac;">
+        <h4 style="color: #166534;">✓ Este sistema tiene sentido si...</h4>
+        <ul>
+          <li>• Sufrís cortes frecuentes en <strong>Córdoba, Santiago del Estero o Tucumán</strong> y necesitás continuidad en lo esencial.</li>
+          <li>• Querés proteger cargas críticas: <strong>heladera/freezer, luces LED, internet/Wi-Fi, PC, TV y ventiladores</strong> (hasta 1.000 W continuos).</li>
+          <li>• Trabajás desde casa o tenés un comercio chico monofásico (POS, router, cámaras, iluminación).</li>
+          <li>• Buscás entrar al litio real (3,6 kWh LiFePO₄) con una inversión accesible, sin ruido ni combustible.</li>
+        </ul>
+      </div>
+      <div class="card" style="background: #fff8f0; border-color: #fde68a;">
+        <h4 style="color: #92400e;">! Puede requerir otra configuración si...</h4>
+        <ul>
+          <li>• Pretendés alimentar <strong>aires acondicionados, termotanques eléctricos, hornos o pavas eléctricas</strong> durante un corte.</li>
+          <li>• Necesitás varios días seguidos de autonomía total 100% desconectado de la red sin sol.</li>
+          <li>• Tenés consumo industrial, bombas &gt; 0,5 HP o motores trifásicos de alto arranque.</li>
+          <li>• Tu consumo simultáneo en la línea respaldada supera habitualmente los <strong>1.000 W</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fit-box-note">
+      <strong>No todos los sistemas Off-Grid son iguales:</strong> esta configuración de <strong>1 kW / 3,6 kWh en 12 V</strong> es nuestra solución de entrada para cargas esenciales (con tablero dedicado). Si necesitás respaldar aires acondicionados o toda la casa, te cotizamos nuestro sistema escalable de <strong>5 kW / 48 V</strong>.
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Dudas habituales antes de contratar</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>¿Respalda toda la casa o se separan las cargas esenciales?<span class="plus">+</span></summary>
+        <div class="answer">Se instala un circuito/subtablero de <strong>cargas esenciales</strong> (heladera, luces, tomas de internet, TV/PC y ventiladores). Los equipos pesados como aires acondicionados o termotanque quedan por fuera en la línea directa de red para que no sobrecarguen el inversor ni vacíen la batería.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuántas horas dura la batería de 3,6 kWh si se corta la luz?<span class="plus">+</span></summary>
+        <div class="answer">Con un 80% de descarga segura (~2.880 Wh útiles) y un consumo esencial típico de ~200–350 W (heladera ciclando + router + luces), rinde entre <strong>8 y 14+ horas</strong> continuas de noche (o más de 24 h con consumo mínimo), y al salir el sol los paneles vuelven a cargarla.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué pasa si se agota la batería y vuelve a haber red eléctrica?<span class="plus">+</span></summary>
+        <div class="answer">El inversor conmuta automáticamente a la red eléctrica pública sin que se apaguen tus equipos. Al día siguiente, cuando hay radiación solar, vuelve a priorizar los paneles y recarga la batería.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Dónde se instalan el inversor y la batería de litio?<span class="plus">+</span></summary>
+        <div class="answer">Siempre <strong>bajo techo, en pared ventilada y protegidos del sol directo y la lluvia</strong> (lavadero, galería cerrada o interior). Cuidar la temperatura ambiente es clave en el verano de Santiago del Estero y Tucumán para preservar los 6.000 ciclos de la batería.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo ampliarlo después para agregar un aire acondicionado?<span class="plus">+</span></summary>
+        <div class="answer">Este sistema trabaja en <strong>12 V / 1 kW</strong> para maximizar economía en cargas esenciales. Podés sumar capacidad de batería en 12 V, pero si tu objetivo futuro es climatización (aires acondicionados), conviene pasar directamente a una arquitectura de <strong>48 V / 5 kW+</strong>.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo funciona el envío y el pago en Santiago del Estero y Tucumán?<span class="plus">+</span></summary>
+        <div class="answer">Despachamos los equipos asegurados por flete desde Córdoba hasta tu domicilio. Cuando recibís los equipos (Hito 2), coordinamos el día de instalación y viajamos con nuestro equipo técnico para dejar todo funcionando y probado.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="evaluar" class="soft-sec">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Solicitá tu evaluación</span>
+      <h2>¿Querés saber si este kit cubre tu casa?</h2>
+      <p>Dejanos tus datos y lo validamos sin compromiso por WhatsApp.</p>
+    </div>
+    <form class="form-card" id="evalForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="fNombre">Nombre completo *</label>
+          <input id="fNombre" type="text" required placeholder="Tu nombre" />
+        </div>
+        <div class="field">
+          <label for="fCiudad">Ciudad y Provincia *</label>
+          <select id="fCiudad" required>
+            <option value="Córdoba">Córdoba</option>
+            <option value="Santiago del Estero">Santiago del Estero</option>
+            <option value="Tucumán">Tucumán</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fTel">Teléfono / WhatsApp *</label>
+          <input id="fTel" type="tel" required placeholder="Ej: 385 154 000000" />
+        </div>
+        <div class="field">
+          <label for="fTecho">Tipo de techo</label>
+          <select id="fTecho">
+            <option value="Chapa estándar">Chapa estándar</option>
+            <option value="Losa">Losa</option>
+            <option value="Teja">Teja</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fCargas">Cargas esenciales que querés respaldar</label>
+        <textarea id="fCargas" rows="2" placeholder="Ej: Heladera, luces LED, router Wi-Fi y TV."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Quiero evaluar mi instalación por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img src="https://i.imgur.com/2QWhNQp.png" alt="IntiWatt" style="height: 40px; margin-bottom: .7rem;" />
+        <p>IntiWatt — Eficiencia Energética. Ingeniería, transparencia y sistemas fotovoltaicos llave en mano para Córdoba, Santiago del Estero y Tucumán.</p>
+      </div>
+      <div>
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#equipamiento">Equipamiento</a></li>
+          <li><a href="#equipo-obra">Equipo en obra</a></li>
+          <li><a href="#inversion">Inversión</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto directo</h5>
+        <ul>
+          <li>WhatsApp: <a href="https://wa.me/5493518670464" target="_blank" rel="noopener" style="color: var(--orange);">+54 9 351 867 0464</a></li>
+          <li>Email: <a href="mailto:info@intiwatt.com" style="color: var(--orange);">info@intiwatt.com</a></li>
+          <li>Web: <a href="https://intiwatt.com" target="_blank" rel="noopener" style="color: var(--orange);">www.intiwatt.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 IntiWatt — Eficiencia Energética. Todos los derechos reservados.</span>
+      <span>Cotización ref. BNA Venta $1.645 ARS/USD ajustable al día del pago.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5493518670464?text=Hola%20IntiWatt%2C%20quiero%20consultar%20por%20el%20Kit%20Respaldo%20Esencial%201kW%20%2F%203%2C6kWh" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  (function () {
+    const items = document.querySelectorAll(".sim-item");
+    const totalEl = document.getElementById("simTotal");
+    const barEl = document.getElementById("simBar");
+
+    function updateSim() {
+      let total = 0;
+      items.forEach((item) => {
+        const chk = item.querySelector("input[type='checkbox']");
+        const w = Number(item.getAttribute("data-w")) || 0;
+        item.classList.toggle("active", chk.checked);
+        if (chk.checked) total += w;
+      });
+      const pct = Math.min(100, Math.round((total / 1000) * 100));
+      totalEl.textContent = `${total} W (${pct}% de 1.000 W)`;
+      barEl.style.width = pct + "%";
+      barEl.style.background = total > 850 ? "#ef4444" : total > 650 ? "#f59e0b" : "#10b981";
+    }
+
+    items.forEach((item) => {
+      item.addEventListener("change", updateSim);
+    });
+
+    document.getElementById("evalForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById("fNombre").value;
+      const ciudad = document.getElementById("fCiudad").value;
+      const tel = document.getElementById("fTel").value;
+      const techo = document.getElementById("fTecho").value;
+      const cargas = document.getElementById("fCargas").value;
+      const msg = `Hola IntiWatt, solicito evaluar el Kit Respaldo Esencial 1kW / 3,6kWh:\n- Nombre: ${nombre}\n- Zona: ${ciudad}\n- Teléfono: ${tel}\n- Techo: ${techo}\n- Cargas: ${cargas}`;
+      window.open(`https://wa.me/5493518670464?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    updateSim();
+  })();
+</script>
+</body>
+</html>
